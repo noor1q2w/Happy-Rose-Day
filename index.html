@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌹 Rose Day Surprise 🌹</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background: linear-gradient(180deg,#ffd6e8,#fff0f6);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* ================= PASSWORD SCREEN ================= */
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+
+.lock-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:360px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+.lock-box h2{
+    color:#d6004c;
+    margin-bottom:10px;
+}
+
+.lock-box input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin:15px 0;
+}
+
+.lock-box button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff3366;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* ================= PAGES ================= */
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    text-align:center;
+    opacity:0;
+    transform:scale(0.9);
+    transition:all 0.9s ease;
+}
+
+.page.active{
+    opacity:1;
+    transform:scale(1);
+    z-index:2;
+}
+
+h1,h2{
+    color:#c7004c;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+    color:#444;
+    max-width:700px;
+}
+
+.next-btn{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff3366;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(255,51,102,0.4);
+}
+
+/* ================= TYPING ================= */
+.typing{
+    border-right:2px solid #ff3366;
+    padding-right:5px;
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+/* ================= FALLING ROSES ================= */
+.rose{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    animation:fall linear infinite;
+    z-index:0;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ================= POPUP ================= */
+#popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.popup-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:420px;
+}
+
+.popup-box h2{
+    color:#e6005c;
+    margin-bottom:15px;
+}
+
+@media(max-width:600px){
+    p{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop muted id="music">
+<source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAeAAACABMYXZmNTguMTMuMTAw">
+</audio>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <div class="lock-box">
+        <h2>🌹 Rose Day Gift 🌹</h2>
+        <p>Only for my love 💖</p>
+        <input type="password" id="pass" placeholder="Enter password">
+        <button onclick="unlock()">Unlock My Heart ❤️</button>
+    </div>
+</div>
+
+<!-- PAGES -->
+<div class="page active">
+    <h1>🌹 Happy Rose Day 🌹</h1>
+    <p class="typing" data-text="Syed Qaiser Abbas Kazmi… aaj sirf ek din nahi, meri mohabbat ka izhar hai 💖"></p>
+    <button class="next-btn" onclick="nextPage()">Next 💕</button>
+</div>
+
+<div class="page">
+    <h2>💖 Mere Boyfriend 💖</h2>
+    <p>Aap meri zindagi ka sab se khoobsurat ehsaas hain. Aap ke saath har lamha special lagta hai 😍</p>
+    <button class="next-btn" onclick="nextPage()">Next 🌸</button>
+</div>
+
+<div class="page">
+    <h2>🌸 Dil Ki Baat 🌸</h2>
+    <p>Main aap se sirf pyar nahi karti, main aap ki bohat izzat karti hoon. Aap mere liye bohat precious hain ✨</p>
+    <button class="next-btn" onclick="nextPage()">Next 🌹</button>
+</div>
+
+<div class="page">
+    <h2>🤍 Sukoon 🤍</h2>
+    <p>Jab duniya mushkil lagti hai, aap ki baatein meri rooh ko sukoon deti hain 💫</p>
+    <button class="next-btn" onclick="nextPage()">Next 💖</button>
+</div>
+
+<div class="page">
+    <h2>🌹 Waada 🌹</h2>
+    <p>Main waada karti hoon ke har haal mein, har mod par aap ka saath nibhaungi 🤝</p>
+    <button class="next-btn" onclick="nextPage()">Next 🌷</button>
+</div>
+
+<div class="page">
+    <h2>💍 Future 💍</h2>
+    <p>Aap sirf mere boyfriend nahi, balkay mere future husband hain. Main apni poori zindagi aap ke saath dekh rahi hoon ❤️</p>
+    <button class="next-btn" onclick="nextPage()">Next 😍</button>
+</div>
+
+<div class="page">
+    <h2>🌸 Dua 🌸</h2>
+    <p>Meri har dua mein aap ka naam hota hai. Allah hamesha aap ko khush aur kamyaab rakhe 🤲</p>
+    <button class="next-btn" onclick="nextPage()">Next 🌹</button>
+</div>
+
+<div class="page">
+    <h2>✨ Mohabbat ✨</h2>
+    <p>Yeh mohabbat sirf jazba nahi, ek zimmedari hai — jo main poore dil se nibhaungi 💖</p>
+    <button class="next-btn" onclick="nextPage()">Next 🎁</button>
+</div>
+
+<div class="page">
+    <h2>🌹 Hamesha 🌹</h2>
+    <p>Jaise gulab ki khushboo kabhi nahi jaati, waise hi meri mohabbat bhi hamesha rahegi 🌹</p>
+    <button class="next-btn" onclick="nextPage()">Next 💝</button>
+</div>
+
+<div class="page">
+    <h2>🎁 Last Surprise 🎁</h2>
+    <p>Happy Rose Day meri jaan ❤️ Aap meri zindagi ka sab se pyara tohfa hain 💖</p>
+    <button class="next-btn" onclick="showPopup()">Surprise 🌹</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+    <div class="popup-box">
+        <h2>💖 My Love 💖</h2>
+        <p>Syed Qaiser Abbas Kazmi, I love you more than words, more than roses, more than time. Aap meri zindagi, mera future, meri dua hain 🌹💍</p>
+        <button class="next-btn" onclick="closePopup()">Close ❤️</button>
+    </div>
+</div>
+
+<script>
+/* PASSWORD */
+function unlock(){
+    if(document.getElementById("pass").value==="rose"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("music").muted=false;
+    }else{
+        alert("Wrong password 💔");
+    }
+}
+
+/* PAGE CONTROL */
+let current=0;
+const pages=document.querySelectorAll(".page");
+
+function nextPage(){
+    pages[current].classList.remove("active");
+    current++;
+    pages[current].classList.add("active");
+}
+
+/* TYPING */
+document.querySelectorAll(".typing").forEach(el=>{
+    const text=el.dataset.text;
+    let i=0;
+    el.textContent="";
+    const t=setInterval(()=>{
+        el.textContent+=text[i];
+        i++;
+        if(i===text.length)clearInterval(t);
+    },80);
+});
+
+/* FALLING ROSES */
+for(let i=0;i<20;i++){
+    const r=document.createElement("div");
+    r.className="rose";
+    r.innerText="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=5+Math.random()*6+"s";
+    document.body.appendChild(r);
+}
+
+/* POPUP */
+function showPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
